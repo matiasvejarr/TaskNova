@@ -11,11 +11,7 @@
 <body>
     <div class="container">
         <h1>TaskNova</h1>
-        <p id="userInfo"></p>
-        <button id="loginBtn" class="button button-primary">Iniciar Sesión con Google</button>
-        <button id="logoutBtn" class="button button-danger" style="display: none;">Cerrar Sesión</button>
-        
-        <div id="tasksContainer" style="display: none;">
+        <div id="tasksContainer">
             <h2>Mis Tareas</h2>
             <input type="text" id="taskInput" placeholder="Nueva tarea...">
             <button id="addTaskBtn" class="button button-primary">Agregar Tarea</button>
@@ -24,7 +20,7 @@
         </div>
     </div>
 
-    <!-- Scripts de Firebase -->
-    <script type="module" src="app.js"></script>
+    <!-- Script de la app -->
+    <script defer src="app.js"></script>
 </body>
 </html>
