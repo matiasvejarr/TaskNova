@@ -79,3 +79,5 @@ li button {
     font-size: 16px;
     cursor: pointer;
 }
+.done { text-decoration: line-through; opacity: .6; }
+li span { flex: 1; cursor: pointer; }
