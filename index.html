@@ -1,26 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <!-- Favicon estándar para navegadores -->
-    <link rel="icon" href="images/favicon.png" type="image/png">
-    <title>TaskNova - Gestor de Tareas</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <h1>TaskNova</h1>
-        <div id="tasksContainer">
-            <h2>Mis Tareas</h2>
-            <input type="text" id="taskInput" placeholder="Nueva tarea...">
-            <button id="addTaskBtn" class="button button-primary">Agregar Tarea</button>
-            <p id="status" role="status"></p>
-            <ul id="taskList"></ul>
-        </div>
-    </div>
-
-    <!-- Script de la app -->
-    <script defer src="app.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskNova</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="styles.css"></head><body>
+<header><h1>TaskNova</h1><p>Tus tareas, tu avance, sin cuentas ni servidores.</p></header>
+<main>
+<input id="taskInput" placeholder="Nueva tarea">
+<select id="prio" aria-label="Prioridad"><option value="">Normal</option><option value="alta">Alta</option></select>
+<button id="addTaskBtn">Agregar</button>
+<p id="status" role="status"></p><progress id="avance" max="1" value="0"></progress>
+<p><button data-f="todas">Todas</button> <button data-f="pendientes">Pendientes</button> <button data-f="hechas">Hechas</button></p>
+<ul id="taskList"></ul>
+</main><script src="app.js"></script></body></html>

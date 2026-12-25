@@ -2,6 +2,7 @@ const KEY = 'tasknova.tasks';
 const $ = id => document.getElementById(id);
 
 let tasks = [];
+let filtro = 'todas';
 try { tasks = JSON.parse(localStorage.getItem(KEY)) || []; }
 catch { $('status').textContent = 'No se pudieron leer las tareas guardadas.'; }
 
@@ -16,7 +17,7 @@ function save() {
 }
 
 function render() {
-    $('taskList').replaceChildren(...tasks.map((task, i) => {
+    $('taskList').replaceChildren(...tasks.filter(t => filtro === 'todas' || t.completed === (filtro === 'hechas')).map(task => {
         const li = document.createElement('li');
         const span = document.createElement('span');
         const btn = document.createElement('button');
@@ -24,21 +25,25 @@ function render() {
         span.className = task.completed ? 'done' : '';
         span.onclick = () => { task.completed = !task.completed; save(); };
         btn.textContent = '❌';
-        btn.onclick = () => { tasks.splice(i, 1); save(); };
+        btn.onclick = () => { tasks.splice(tasks.indexOf(task), 1); save(); };
+        li.className = task.priority || '';
         li.append(span, btn);
         return li;
     }));
-    $('status').textContent = tasks.length ? '' : 'Aún no hay tareas. Agrega la primera.';
+    const hechas = tasks.filter(t => t.completed).length;
+    $('avance').value = tasks.length ? hechas / tasks.length : 0;
+    $('status').textContent = tasks.length ? `${hechas} de ${tasks.length} completadas` : 'Aún no hay tareas. Agrega la primera.';
 }
 
 function addTask() {
     const text = $('taskInput').value.trim();
     if (!text) return;
-    tasks.push({ text, completed: false });
+    tasks.push({ text, completed: false, priority: $('prio').value });
     $('taskInput').value = '';
     save();
 }
 
 $('addTaskBtn').addEventListener('click', addTask);
 $('taskInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
 render();
