@@ -6,4 +6,4 @@ Gestor de tareas sin servidor: las tareas se guardan en tu navegador (localStora
 Agregar, completar (clic en el texto) y eliminar.
 
 ## Ejecutar
-Abrir `index.html`.
+Demo: https://matiasvejarr.github.io/TaskNova/
