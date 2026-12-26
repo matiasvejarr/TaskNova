@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a new feature
+labels: enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a new feature. Please provide details below.
+  - type: input
+    attributes:
+      label: Title
+      description: Short title
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Description
+      description: What should be added? Why is it useful?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Possible Implementation
+      description: Any thoughts on how to implement? (optional)
