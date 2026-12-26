@@ -37,7 +37,7 @@ function render() {
 
 function addTask() {
     const text = $('taskInput').value.trim();
-    if (!text) return;
+    if (!text) { $('status').textContent = 'Escribe una tarea primero.'; return; }
     tasks.push({ text, completed: false, priority: $('prio').value });
     $('taskInput').value = '';
     save();
@@ -45,5 +45,7 @@ function addTask() {
 
 $('addTaskBtn').addEventListener('click', addTask);
 $('taskInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
-document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; render(); });
+const marcar = () => document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
+marcar();
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; marcar(); render(); });
 render();
